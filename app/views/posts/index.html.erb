@@ -1,16 +1,23 @@
-<p style="color: green"><%= notice %></p>
-
 <% content_for :title, "Posts" %>
 
-<h1>Posts</h1>
-
-<div id="posts">
-  <% @posts.each do |post| %>
-    <%= render post %>
-    <p>
-      <%= link_to "Show this post", post %>
-    </p>
+<div class="page-header">
+  <h1 class="page-title">Posts</h1>
+  <% if user_signed_in? %>
+    <%= link_to "New Post", new_post_path, class: "btn btn--primary" %>
   <% end %>
 </div>
 
-<%= link_to "New post", new_post_path %>
+<div id="posts" class="posts-grid">
+  <% @posts.each do |post| %>
+    <%= render post %>
+  <% end %>
+</div>
+
+<% if @posts.empty? %>
+  <div class="empty-state">
+    <p class="empty-state-text">No posts yet. Be the first to share something!</p>
+    <% if user_signed_in? %>
+      <%= link_to "Create a Post", new_post_path, class: "btn btn--primary" %>
+    <% end %>
+  </div>
+<% end %>

@@ -1,10 +1,33 @@
-<p style="color: green"><%= notice %></p>
+<% content_for :title, @post.title %>
 
-<%= render @post %>
+<%= link_to "Back to posts", posts_path, class: "back-link" %>
 
-<div>
-  <%= link_to "Edit this post", edit_post_path(@post) %> |
-  <%= link_to "Back to posts", posts_path %>
+<article class="post-show">
+  <h1 class="post-title"><%= @post.title %></h1>
+  
+  <div class="post-meta">
+    <% if user_signed_in? %>
+      <span class="post-author">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <%= @post.user&.name || "Anonymous" %>
+      </span>
+    <% else %>
+      <span class="post-author post-author--hidden">Sign in to see author</span>
+    <% end %>
+  </div>
 
-  <%= button_to "Destroy this post", @post, method: :delete %>
-</div>
+  <div class="post-content">
+    <p><%= simple_format(@post.body) %></p>
+  </div>
+
+  <% if user_signed_in? %>
+    <div class="post-actions">
+      <%= link_to "Edit", edit_post_path(@post), class: "btn btn--secondary" %>
+      <%= button_to "Delete", @post, method: :delete, class: "btn btn--danger", 
+          data: { turbo_confirm: "Are you sure you want to delete this post?" } %>
+    </div>
+  <% end %>
+</article>

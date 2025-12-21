@@ -1,0 +1,35 @@
+<nav class="navbar" data-controller="navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <%= link_to "Members Only", root_path, class: "navbar-logo" %>
+    </div>
+
+    <button class="navbar-toggle" 
+            data-action="click->navbar#toggle" 
+            data-navbar-target="toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
+    <div class="navbar-menu" data-navbar-target="menu">
+      <div class="navbar-links">
+        <%= link_to "Posts", posts_path, class: "navbar-link", data: { action: "click->navbar#closeOnNavigate" } %>
+      </div>
+
+      <div class="navbar-auth">
+        <% if user_signed_in? %>
+          <%= link_to "Sign out", destroy_user_session_path, 
+              data: { turbo_method: :delete, action: "click->navbar#closeOnNavigate" }, 
+              class: "navbar-link navbar-link--signout" %>
+        <% else %>
+          <%= link_to "Sign in", new_user_session_path, class: "navbar-link", data: { action: "click->navbar#closeOnNavigate" } %>
+          <%= link_to "Sign up", new_user_registration_path, class: "navbar-link navbar-link--primary", data: { action: "click->navbar#closeOnNavigate" } %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>
+

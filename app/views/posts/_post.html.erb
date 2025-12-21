@@ -1,17 +1,31 @@
-<div id="<%= dom_id post %>">
-  <div>
-    <strong>Title:</strong>
-    <%= post.title %>
+<article id="<%= dom_id post %>" class="card post-card">
+  <div class="card-body">
+    <h2 class="post-title">
+      <%= link_to post.title, post, class: "post-title-link" %>
+    </h2>
+    
+    <p class="post-body"><%= truncate(post.body, length: 200) %></p>
   </div>
-
-  <div>
-    <strong>Body:</strong>
-    <%= post.body %>
-  </div>
-
-  <div>
-    <strong>User:</strong>
-    <%= post.user_id %>
-  </div>
-
-</div>
+  
+  <footer class="card-footer">
+    <% if user_signed_in? %>
+      <span class="post-author">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <%= post.user&.name || "Anonymous" %>
+      </span>
+    <% else %>
+      <span class="post-author post-author--hidden">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        Sign in to see author
+      </span>
+    <% end %>
+    
+    <%= link_to "Read more →", post, class: "btn btn--ghost btn--sm" %>
+  </footer>
+</article>

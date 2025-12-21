@@ -1,11 +1,7 @@
-<% content_for :title, "New post" %>
+<% content_for :title, "New Post" %>
 
-<h1>New post</h1>
+<%= link_to "Back to posts", posts_path, class: "back-link" %>
+
+<h1 class="page-title" style="margin-bottom: 32px;">New Post</h1>
 
 <%= render "form", post: @post %>
-
-<br>
-
-<div>
-  <%= link_to "Back to posts", posts_path %>
-</div>
